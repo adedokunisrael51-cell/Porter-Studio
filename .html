@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Porter Studio</title>
+  <style>
+    /* Reset & Body */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Arial', sans-serif; background:#111; color:white; overflow-x:hidden; }
+
+    /* Hero Section */
+    header {
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background: linear-gradient(-45deg,#ff4d6d,#ff8fa3,#6a5cff,#42f5ff);
+      background-size:400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+    header h1 { font-size:4rem; margin-bottom:20px; }
+    header p { font-size:1.5rem; margin-bottom:30px; }
+    header a { 
+      padding:15px 35px; 
+      text-decoration:none; 
+      color:white; 
+      border-radius:50px;
+      background:linear-gradient(45deg,#ff4d6d,#ff8fa3);
+      transition:0.3s;
+    }
+    header a:hover { transform: scale(1.1); box-shadow:0 0 20px #ff4d6d; }
+
+    @keyframes gradientBG {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* Sections */
+    section { padding:80px 20px; max-width:1200px; margin:auto; }
+
+    /* Portfolio */
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:20px;
+    }
+    .gallery img {
+      width:100%;
+      border-radius:12px;
+      transition: transform 0.3s, box-shadow 0.3s, opacity 0.6s;
+      opacity:0;
+    }
+    .gallery img.visible { opacity:1; }
+    .gallery img:hover { transform:scale(1.05); box-shadow:0 10px 30px rgba(255,77,109,0.6); }
+
+    /* Commission Section */
+    .status-badge {
+      display:inline-block;
+      padding:15px 40px;
+      border-radius:50px;
+      font-weight:bold;
+      background:linear-gradient(45deg,#6a5cff,#42f5ff);
+      animation: pulse 2s infinite;
+      font-size:1.2rem;
+    }
+    @keyframes pulse {
+      0%,100%{ transform: scale(1);}
+      50%{ transform: scale(1.1);}
+    }
+
+    /* About Cards */
+    .cards { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:40px;}
+    .card { background:#222; padding:30px; border-radius:20px; flex:1 1 200px; min-width:200px; transition:transform 0.3s, box-shadow 0.3s; }
+    .card:hover { transform:translateY(-10px); box-shadow:0 15px 30px rgba(255,77,109,0.4); }
+
+    /* Contact */
+    .contact a { 
+      display:inline-block; 
+      margin-top:20px; 
+      padding:15px 35px; 
+      border-radius:50px; 
+      background:linear-gradient(45deg,#ff4d6d,#ff8fa3); 
+      text-decoration:none; 
+      color:white; 
+      transition:0.3s; 
+    }
+    .contact a:hover { transform:scale(1.1); box-shadow:0 0 20px #ff4d6d; }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Porter Studio</h1>
+  <p>Custom Handmade Fursuits & Digital Avatars</p>
+  <a href="#portfolio">View Portfolio</a>
+</header>
+
+<section id="portfolio">
+  <h2>Our Portfolio</h2>
+  <div class="gallery">
+    <img src="https://via.placeholder.com/400?text=Full+Suit" alt="Full Suit">
+    <img src="https://via.placeholder.com/400?text=Partial+Suit" alt="Partial Suit">
+    <img src="https://via.placeholder.com/400?text=Headpiece" alt="Headpiece">
+    <img src="https://via.placeholder.com/400?text=Custom+Avatar" alt="Digital Avatar">
+  </div>
+</section>
+
+<section id="commissions" style="text-align:center;">
+  <h2>Commission Status</h2>
+  <div class="status-badge">OPEN</div>
+</section>
+
+<section id="about">
+  <h2>Why Choose Porter Studio?</h2>
+  <div class="cards">
+    <div class="card">Premium Quality Materials</div>
+    <div class="card">Unique Custom Designs</div>
+    <div class="card">Attention to Detail</div>
+    <div class="card">Friendly Communication</div>
+  </div>
+</section>
+
+<section id="contact" style="text-align:center;">
+  <h2>Contact Us</h2>
+  <p>Reach out via Discord or Instagram to start your commission!</p>
+  <div class="contact">
+    <a href="#">DM Now</a>
+  </div>
+</section>
+
+<script>
+  // Animate gallery images when scrolling
+  const images = document.querySelectorAll('.gallery img');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+  images.forEach(img => observer.observe(img));
+</script>
+
+</body>
+</html>
